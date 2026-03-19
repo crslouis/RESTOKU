@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang & Checkout - RestoKu</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-cup-hot-fill me-2"></i>RestoKu
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item">
+            <a class="nav-link active position-relative" href="checkout.html">
+              <i class="bi bi-cart3 fs-5"></i>
+              <span class="cart-badge badge rounded-pill" id="cartBadge">0</span>
+            </a>
+          </li>
+          <li class="nav-item ms-2">
+            <a class="btn btn-outline-warning btn-sm" href="admin.html">
+              <i class="bi bi-shield-lock me-1"></i>Admin
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header-section">
+    <div class="container text-center text-white">
+      <h1 class="display-5 fw-bold">Keranjang & Checkout</h1>
+      <p class="lead opacity-75">Periksa pesanan Anda dan selesaikan pembayaran</p>
+      <nav aria-label="breadcrumb" class="d-flex justify-content-center">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html" class="text-warning">Beranda</a></li>
+          <li class="breadcrumb-item"><a href="menu.html" class="text-warning">Menu</a></li>
+          <li class="breadcrumb-item active text-white">Checkout</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Steps Indicator -->
+  <div class="steps-indicator py-3 bg-white shadow-sm">
+    <div class="container">
+      <div class="d-flex justify-content-center align-items-center gap-3">
+        <div class="step-item active" id="step1Indicator">
+          <span class="step-num">1</span>
+          <span class="step-label d-none d-sm-inline">Keranjang</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" id="step2Indicator">
+          <span class="step-num">2</span>
+          <span class="step-label d-none d-sm-inline">Data Pemesan</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" id="step3Indicator">
+          <span class="step-num">3</span>
+          <span class="step-label d-none d-sm-inline">Pembayaran</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" id="step4Indicator">
+          <span class="step-num">4</span>
+          <span class="step-label d-none d-sm-inline">Selesai</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="py-5">
+    <div class="container">
+
+      <!-- STEP 1: CART -->
+      <div id="cartStep">
+        <h4 class="fw-bold mb-4"><i class="bi bi-cart3 me-2 text-primary"></i>Keranjang Pesanan</h4>
+
+        <!-- Empty Cart -->
+        <div id="emptyCart" class="text-center py-5 d-none">
+          <div class="empty-state-icon mb-3">🛒</div>
+          <h4 class="text-muted">Keranjang Anda Kosong</h4>
+          <p class="text-muted">Tambahkan menu favorit Anda ke keranjang terlebih dahulu.</p>
+          <a href="menu.html" class="btn btn-primary btn-lg px-5 mt-2">
+            <i class="bi bi-fork-knife me-2"></i>Pilih Menu
+          </a>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cartContent">
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="cart-items-container rounded-4 p-4 shadow-sm" id="cartItemsList">
+                <!-- Cart items loaded here -->
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="order-summary rounded-4 p-4 shadow-sm sticky-top" style="top:100px;">
+                <h5 class="fw-bold mb-4 border-bottom pb-3">Ringkasan Pesanan</h5>
+                <div id="summaryItems"></div>
+                <hr />
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="text-muted">Subtotal</span>
+                  <span id="summarySubtotal">Rp0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="text-muted">Biaya Layanan</span>
+                  <span class="text-success">Gratis</span>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+                  <span>Total</span>
+                  <span class="text-primary" id="summaryTotal">Rp0</span>
+                </div>
+                <button class="btn btn-primary w-100 btn-lg" id="proceedToCheckout" onclick="goToStep(2)">
+                  Lanjutkan <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+                <a href="menu.html" class="btn btn-outline-secondary w-100 mt-2">
+                  <i class="bi bi-plus-circle me-1"></i>Tambah Menu Lagi
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: CUSTOMER INFO -->
+      <div id="checkoutStep" class="d-none">
+        <div class="row justify-content-center">
+          <div class="col-lg-7">
+            <div class="p-4 rounded-4 shadow-sm bg-white">
+              <h4 class="fw-bold mb-4"><i class="bi bi-person-lines-fill me-2 text-primary"></i>Data Pemesan</h4>
+              <form id="checkoutForm">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Nama Lengkap <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control form-control-lg" id="namaPemesan" placeholder="Masukkan nama lengkap" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Nomor Telepon <span class="text-danger">*</span></label>
+                  <div class="input-group input-group-lg">
+                    <span class="input-group-text">+62</span>
+                    <input type="tel" class="form-control" id="telepon" placeholder="812 3456 7890" required />
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Alamat Pengiriman <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="alamat" rows="3" placeholder="Masukkan alamat lengkap pengiriman" required></textarea>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label fw-semibold">Catatan Tambahan</label>
+                  <textarea class="form-control" id="catatan" rows="2" placeholder="Catatan untuk dapur (opsional)..."></textarea>
+                </div>
+
+                <!-- Ringkasan Order -->
+                <div class="order-mini-summary rounded-3 p-3 mb-4">
+                  <div class="d-flex justify-content-between fw-bold">
+                    <span>Total Pembayaran:</span>
+                    <span class="text-primary fs-5" id="checkoutTotal">Rp0</span>
+                  </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                  <button type="button" class="btn btn-outline-secondary flex-shrink-0" onclick="goToStep(1)">
+                    <i class="bi bi-arrow-left me-1"></i>Kembali
+                  </button>
+                  <button type="submit" class="btn btn-primary flex-grow-1 btn-lg">
+                    <i class="bi bi-bag-check me-2"></i>Buat Pesanan
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: PAYMENT -->
+      <div id="paymentStep" class="d-none">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="p-4 rounded-4 shadow-sm bg-white">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                <h4 class="fw-bold mb-0"><i class="bi bi-credit-card-2-front me-2 text-primary"></i>Pembayaran</h4>
+                <div class="text-end">
+                  <small class="text-muted d-block">Total</small>
+                  <span class="fw-bold fs-4 text-primary" id="paymentTotal">Rp0</span>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h6 class="fw-bold mb-3">Pilih Metode Pembayaran</h6>
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <input type="radio" class="btn-check" name="metodePembayaran" id="payCash" value="cash" checked />
+                      <label class="btn payment-method-btn w-100" for="payCash">
+                        <i class="bi bi-cash-coin d-block fs-4 mb-1"></i>
+                        <span>Cash</span>
+                      </label>
+                    </div>
+                    <div class="col-md-4">
+                      <input type="radio" class="btn-check" name="metodePembayaran" id="payTransfer" value="transfer" />
+                      <label class="btn payment-method-btn w-100" for="payTransfer">
+                        <i class="bi bi-bank d-block fs-4 mb-1"></i>
+                        <span>Transfer Bank</span>
+                      </label>
+                    </div>
+                    <div class="col-md-4">
+                      <input type="radio" class="btn-check" name="metodePembayaran" id="payEwallet" value="ewallet" />
+                      <label class="btn payment-method-btn w-100" for="payEwallet">
+                        <i class="bi bi-wallet2 d-block fs-4 mb-1"></i>
+                        <span>E‑Wallet</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- CASH -->
+                  <div id="cashPanel" class="payment-panel">
+                    <div class="alert alert-light border mb-3">
+                      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <div>
+                          <div class="fw-semibold">Pembayaran Tunai</div>
+                          <div class="text-muted small">Masukkan jumlah uang yang dibayarkan.</div>
+                        </div>
+                        <span class="badge bg-primary">Rekomendasi: pas</span>
+                      </div>
+                    </div>
+                    <h6 class="fw-semibold mb-2">Jumlah Bayar</h6>
+                    <div class="input-group input-group-lg mb-3">
+                      <span class="input-group-text fw-bold">Rp</span>
+                      <input type="number" class="form-control" id="jumlahBayar" placeholder="0" min="0" />
+                    </div>
+                    <div class="kembalian-box rounded-3 p-3 mb-0 d-none" id="kembalianBox">
+                      <div class="d-flex justify-content-between">
+                        <span>Kembalian:</span>
+                        <span class="fw-bold text-success" id="kembalianAmount">Rp0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TRANSFER -->
+                  <div id="transferPanel" class="payment-panel d-none">
+                    <div class="alert alert-info mb-3">
+                      <div class="fw-semibold mb-1">Nomor Rekening (Dummy)</div>
+                      <div class="small">
+                        BCA: <strong>1234567890</strong> a.n. <strong>RestoKu</strong><br/>
+                        Mandiri: <strong>0987654321</strong> a.n. <strong>RestoKu</strong>
+                      </div>
+                    </div>
+                    <div class="text-muted small">
+                      Setelah transfer, klik <strong>Bayar Sekarang</strong> untuk konfirmasi (demo).
+                    </div>
+                  </div>
+
+                  <!-- EWALLET -->
+                  <div id="ewalletPanel" class="payment-panel d-none">
+                    <div class="alert alert-success mb-3">
+                      <div class="fw-semibold mb-1">Scan QR (Dummy)</div>
+                      <div class="small">Gunakan aplikasi e‑wallet untuk scan QR di bawah ini.</div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                      <div class="p-3 bg-white border rounded-4 shadow-sm" style="width: 220px;">
+                        <img
+                          alt="QR Dummy"
+                          class="img-fluid"
+                          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Crect width='100%25' height='100%25' fill='white'/%3E%3Crect x='10' y='10' width='60' height='60' fill='black'/%3E%3Crect x='20' y='20' width='40' height='40' fill='white'/%3E%3Crect x='150' y='10' width='60' height='60' fill='black'/%3E%3Crect x='160' y='20' width='40' height='40' fill='white'/%3E%3Crect x='10' y='150' width='60' height='60' fill='black'/%3E%3Crect x='20' y='160' width='40' height='40' fill='white'/%3E%3Cg fill='black'%3E%3Crect x='90' y='30' width='10' height='10'/%3E%3Crect x='110' y='30' width='10' height='10'/%3E%3Crect x='90' y='50' width='10' height='10'/%3E%3Crect x='120' y='60' width='10' height='10'/%3E%3Crect x='100' y='80' width='10' height='10'/%3E%3Crect x='130' y='90' width='10' height='10'/%3E%3Crect x='90' y='110' width='10' height='10'/%3E%3Crect x='110' y='120' width='10' height='10'/%3E%3Crect x='130' y='140' width='10' height='10'/%3E%3Crect x='80' y='140' width='10' height='10'/%3E%3Crect x='100' y='150' width='10' height='10'/%3E%3Crect x='120' y='160' width='10' height='10'/%3E%3Crect x='140' y='170' width='10' height='10'/%3E%3C/g%3E%3Ctext x='110' y='210' font-family='Arial' font-size='12' text-anchor='middle' fill='%23666'%3ERESTOKU-QR%3C/text%3E%3C/svg%3E" />
+                      </div>
+                    </div>
+                    <div class="text-muted small text-center mt-3">
+                      Setelah scan, klik <strong>Bayar Sekarang</strong> untuk konfirmasi (demo).
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <button type="button" class="btn btn-outline-secondary" onclick="goToStep(2)">
+                  <i class="bi bi-arrow-left me-1"></i>Kembali
+                </button>
+                <button type="button" class="btn btn-success flex-grow-1 btn-lg" id="processPaymentBtn" onclick="processPayment()">
+                  <i class="bi bi-check2-circle me-2"></i>Bayar Sekarang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: SUCCESS -->
+      <div id="successStep" class="d-none">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 text-center">
+            <div class="success-animation mb-4">✅</div>
+            <h3 class="fw-bold text-success mb-3">Pembayaran Berhasil!</h3>
+            <p class="text-muted mb-4">Pesanan Anda telah dikonfirmasi dan sedang diproses oleh dapur kami.</p>
+            <div class="success-card rounded-4 p-4 mb-4 text-start shadow-sm">
+              <h6 class="fw-bold mb-3 border-bottom pb-2">Detail Pembayaran</h6>
+              <div id="successDetails"></div>
+            </div>
+            <div class="d-flex gap-3 justify-content-center">
+              <a href="menu.html" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-arrow-left me-2"></i>Pesan Lagi
+              </a>
+              <a href="index.html" class="btn btn-primary btn-lg">
+                <i class="bi bi-house me-2"></i>Kembali ke Beranda
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-section py-4">
+    <div class="container text-center">
+      <p class="text-white-50 mb-0">© 2026 RestoKu. Semua Hak Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+    <div id="toastMsg" class="toast align-items-center text-white border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastText"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

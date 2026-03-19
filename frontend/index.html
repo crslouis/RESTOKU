@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RestoKu - Nikmati Cita Rasa Terbaik</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-cup-hot-fill me-2"></i>RestoKu
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="checkout.html">
+              <i class="bi bi-cart3 fs-5"></i>
+              <span class="cart-badge badge rounded-pill" id="cartBadge">0</span>
+            </a>
+          </li>
+          <li class="nav-item ms-2">
+            <a class="btn btn-outline-warning btn-sm" href="admin.html">
+              <i class="bi bi-shield-lock me-1"></i>Admin
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section d-flex align-items-center">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative text-white">
+      <div class="row align-items-center min-vh-100">
+        <div class="col-lg-7" data-aos="fade-right">
+          <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6">
+            <i class="bi bi-star-fill me-1"></i> #1 Restoran Terbaik
+          </span>
+          <h1 class="hero-title display-3 fw-bold mb-4">
+            Nikmati Cita Rasa<br /><span class="text-warning">Terbaik</span> Setiap Hari
+          </h1>
+          <p class="hero-subtitle lead mb-5">
+            Sajian autentik dengan bahan-bahan segar pilihan. Pesan sekarang dan rasakan pengalaman kuliner yang tak terlupakan.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="menu.html" class="btn btn-warning btn-lg px-5 fw-semibold">
+              <i class="bi bi-fork-knife me-2"></i>Lihat Menu
+            </a>
+            <a href="#featured" class="btn btn-outline-light btn-lg px-5">
+              <i class="bi bi-play-circle me-2"></i>Selengkapnya
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+          <div class="hero-image-wrapper">
+            <div class="hero-plate">🍽️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <i class="bi bi-chevron-double-down"></i>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section py-5 bg-warning">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <h2 class="stat-number fw-bold">500+</h2>
+            <p class="mb-0 text-dark">Pelanggan Puas</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <h2 class="stat-number fw-bold">50+</h2>
+            <p class="mb-0 text-dark">Menu Pilihan</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <h2 class="stat-number fw-bold">10+</h2>
+            <p class="mb-0 text-dark">Tahun Berpengalaman</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <h2 class="stat-number fw-bold">4.9⭐</h2>
+            <p class="mb-0 text-dark">Rating</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-6 bg-light" id="featured">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-badge">Kenapa Memilih Kami?</span>
+        <h2 class="section-title mt-2">Keunggulan <span class="text-primary">RestoKu</span></h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card text-center p-4 h-100">
+            <div class="feature-icon mb-3">🌿</div>
+            <h5 class="fw-bold mb-3">Bahan Segar Pilihan</h5>
+            <p class="text-muted">Kami menggunakan bahan-bahan segar berkualitas tinggi yang dipilih setiap hari dari supplier terpercaya.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card text-center p-4 h-100">
+            <div class="feature-icon mb-3">⚡</div>
+            <h5 class="fw-bold mb-3">Pelayanan Cepat</h5>
+            <p class="text-muted">Pesanan Anda diproses dan disiapkan dengan cepat tanpa mengorbankan kualitas rasa.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card text-center p-4 h-100">
+            <div class="feature-icon mb-3">💳</div>
+            <h5 class="fw-bold mb-3">Pembayaran Mudah</h5>
+            <p class="text-muted">Berbagai pilihan metode pembayaran: tunai, transfer bank, atau dompet digital.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Menu Section -->
+  <section class="py-6">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+          <span class="section-badge">Menu Unggulan</span>
+          <h2 class="section-title mt-2">Menu <span class="text-primary">Favorit</span> Kami</h2>
+        </div>
+        <a href="menu.html" class="btn btn-outline-primary">Lihat Semua <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4" id="featuredMenuGrid">
+        <!-- Loaded dynamically -->
+        <div class="col-12 text-center py-5" id="menuLoading">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="mt-2 text-muted">Memuat menu...</p>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a href="menu.html" class="btn btn-primary btn-lg px-5">
+          <i class="bi bi-grid-3x3-gap me-2"></i>Lihat Semua Menu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo Section -->
+  <section class="promo-section py-6">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="promo-card promo-card-1 p-5 rounded-4 text-white h-100">
+            <span class="badge bg-warning text-dark mb-3">Spesial Hari Ini</span>
+            <h3 class="fw-bold">Gratis Minuman<br />untuk Setiap Paket Makan!</h3>
+            <p class="opacity-75 mt-2">Berlaku setiap hari mulai pukul 11.00 - 14.00</p>
+            <a href="menu.html" class="btn btn-light mt-3 fw-semibold">Pesan Sekarang</a>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="promo-card promo-card-2 p-5 rounded-4 text-white h-100">
+            <span class="badge bg-danger mb-3">Diskon 20%</span>
+            <h3 class="fw-bold">Untuk Pemesanan<br />Pertama Anda!</h3>
+            <p class="opacity-75 mt-2">Gunakan kode: <strong>RESTOKU20</strong> saat checkout</p>
+            <a href="menu.html" class="btn btn-light mt-3 fw-semibold">Klaim Sekarang</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-6 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-badge">Testimoni</span>
+        <h2 class="section-title mt-2">Kata <span class="text-primary">Pelanggan</span> Kami</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="testimonial-card p-4 rounded-4 h-100">
+            <div class="stars mb-3">⭐⭐⭐⭐⭐</div>
+            <p class="text-muted fst-italic">"Makanannya enak banget! Nasi goreng spesialnya juara, bumbu meresap sempurna. Pasti balik lagi!"</p>
+            <div class="d-flex align-items-center mt-3">
+              <div class="avatar-circle me-3">S</div>
+              <div>
+                <h6 class="mb-0 fw-bold">Siti Rahma</h6>
+                <small class="text-muted">Pelanggan Setia</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card p-4 rounded-4 h-100">
+            <div class="stars mb-3">⭐⭐⭐⭐⭐</div>
+            <p class="text-muted fst-italic">"Pelayanannya cepat dan ramah. Ayam bakar madunya luar biasa! Sistem pemesanan online-nya sangat mudah."</p>
+            <div class="d-flex align-items-center mt-3">
+              <div class="avatar-circle me-3">B</div>
+              <div>
+                <h6 class="mb-0 fw-bold">Budi Santoso</h6>
+                <small class="text-muted">Pelanggan Baru</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card p-4 rounded-4 h-100">
+            <div class="stars mb-3">⭐⭐⭐⭐⭐</div>
+            <p class="text-muted fst-italic">"Harga terjangkau dengan kualitas premium. Rendang sapinya mirip buatan rumah. Sangat recommended!"</p>
+            <div class="d-flex align-items-center mt-3">
+              <div class="avatar-circle me-3">A</div>
+              <div>
+                <h6 class="mb-0 fw-bold">Anita Dewi</h6>
+                <small class="text-muted">Food Blogger</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-section py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h4 class="text-warning fw-bold mb-3"><i class="bi bi-cup-hot-fill me-2"></i>RestoKu</h4>
+          <p class="text-white-50">Restoran dengan cita rasa autentik Indonesia. Kami berkomitmen menyajikan makanan terbaik dengan bahan-bahan segar.</p>
+          <div class="social-links mt-3">
+            <a href="#" class="text-warning me-3 fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-warning me-3 fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-warning fs-5"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6 class="text-white fw-bold mb-3">Menu Cepat</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="checkout.html">Keranjang</a></li>
+            <li><a href="admin.html">Admin</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6 class="text-white fw-bold mb-3">Jam Operasional</h6>
+          <ul class="list-unstyled text-white-50">
+            <li class="mb-1"><i class="bi bi-clock me-2 text-warning"></i>Senin - Jumat: 10:00 - 21:00</li>
+            <li class="mb-1"><i class="bi bi-clock me-2 text-warning"></i>Sabtu - Minggu: 09:00 - 22:00</li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6 class="text-white fw-bold mb-3">Hubungi Kami</h6>
+          <ul class="list-unstyled text-white-50">
+            <li class="mb-2"><i class="bi bi-geo-alt me-2 text-warning"></i>Jl. Kuliner No. 88, Jakarta</li>
+            <li class="mb-2"><i class="bi bi-telephone me-2 text-warning"></i>+62 812 3456 7890</li>
+            <li><i class="bi bi-envelope me-2 text-warning"></i>info@restoKu.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary mt-4" />
+      <p class="text-center text-white-50 mb-0">© 2026 RestoKu. Semua Hak Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+    <div id="toastMsg" class="toast align-items-center text-white border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastText"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cart Button -->
+  <a href="checkout.html" class="floating-cart" id="floatingCart" title="Keranjang Pesanan">
+    <i class="bi bi-cart3"></i>
+    <span class="floating-cart-badge" id="floatingCartBadge">0</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
